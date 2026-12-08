@@ -3,7 +3,7 @@
 This repository contains the MATLAB code and data analysis pipeline for the study:  
 **"Categorical rhythmic priors in macaques"** (Castillo-Almazán et al., 2025).
 
-The codebase supports the investigation of rhythmic synchronization and categorical internal representations in Rhesus monkeys (*Macaca mulatta*), specifically focusing on their ability to generalize complex rhythms across varied tempi. All the code and datasets can be found in the next page: **https://doi.org/10.5281/zenodo.24958814**<img width="468" height="21" alt="image" src="https://github.com/user-attachments/assets/b7542fa4-8313-41b4-9c78-3cc3fe2a6afb" />
+The codebase supports the investigation of rhythmic synchronization and categorical internal representations in Rhesus monkeys (*Macaca mulatta*), specifically focusing on their ability to generalize complex rhythms across varied tempi. All the code and datasets can be found on the next page: **https://doi.org/10.5281/zenodo.24958814**
 
 
 ## 📋 Table of Contents
@@ -14,22 +14,43 @@ The codebase supports the investigation of rhythmic synchronization and categori
 - [Contact](#contact)
 
 ## 🔬 Project Overview
-This project explores how macaques synchronize to isochronous and non-isochronous rhythms. Using an **Iterated Reproduction** paradigm (similar to the "broken telephone game"), we used this code to reveal the internal "priors" or rhythmic categories (like 1:1 or 1:2 ratios) that monkeys hold. We compared the results of the monkey against human synchronization in visual and auditory modalities.
+Humans show a strong bias toward simple integer-ratio rhythms (e.g. 1:1, 1:2, 2:1). We tested whether rhesus monkeys (*Macaca mulatta*) synchronize to complex rhythms, and using an **Iterated Reproduction** paradigm (similar to the "broken telephone game") showed comparable rhythmic categories. Four experiments are included: 
+
+**ISTT** – isochronous synchronization tapping task | `Isochrony_DatasetAndCode/` | Monkeys M, D | Tapping in synchrony with a visual metronome, 16 inter-stimulus intervals (400–1150 ms, 50 ms steps). Asynchronies, Weber fraction, circular statistics | *Fig. 1b–d, Supp. Fig. 2*. 
+
+**2iRT** – two-interval rhythm (synchronization) task | `2iRST/` | Monkeys M, D; humans | Three repetitions of a short-long or long-short rhythm; 52 target ratios (0.29–0.71, first interval/total duration) × 8 total durations (1000–1700 ms) | *Fig. 2c–f, Supp. Fig. 4b–d*.
+
+**Full-range 2iRT** | `LargeRange/` | Monkey M | 54 uniformly distributed ratios (0.18–0.82), total duration 1600 ms, uncued metronome | *Supp. Fig. 5*.
+
+**Iterated task** | `IteratedTask/` | Monkey M; humans (visual and auditory) | The produced rhythm becomes the next target (15 iterations per chain), amplifying internal biases and revealing rhythmic priors | *Fig. 3*.
+
+Each task has its own folder, and within each folder the corresponding dataset is contained (`Data\` or `Dataset\`)
+
+NOTE: The analysis and the plot for each task are generally independent, except for the ISTT and finding peaks. 
 
 ## 🚀 Key Features
-The MATLAB scripts included here perform the following:
-* **Iterated Reproduction Analysis:** * Evaluates convergence using **Jensen-Shannon divergence (JSD)**.
-* **Categorical Analysis:** Identifies peaks in rhythmic ratios and performs bootstrapping for 95% confidence intervals. Identifies categories in a 2D density plot.
-![peaks and categories](https://github.com/MerchantLabINB/Categorical_rhytmicPriors/blob/db13b96f81dedac666a3f625350de83cefae4cd1/peaks_categories.png)
+The MATLAB scripts included in the Zenodo repository perform the following:
+* **Isochronous synchronization tapping task** `Corr_Plot_AllTrials_Isochrony.m` (set `mky = 'MM'` or `'MD'` depending on the monkey of interest)
+Computes global mean asynchrony and Weber fraction, bootstrap CIs by interval, Pearson correlation of each measure with interval duration (bootstrap CI, 10,000 resamples, `rng(42)`).
+* **Two-interval rhythm task (2iRT)** `Analysis_2iRST.m`
+Computes lobal mean and bootstrap CI of the Weber fraction and asynchrony, and their correlation with total duration; explained variance (R²) of the **produced interval** and the **produced ratio** under three models: (1) mean per total duration, (2) mean per target ratio, (3) linear regression on the target (bootstrap, 10,000 resamples, `rng(42)`).
+* **Full-range 2iRT** `Analysis_LargeRange.m`
+Computes mean and bootstrap CI of WF and asynchrony, correlation with ratio, and explained variance of the produced ratio (models by serial order, by target ratio, and linear regression on target ratio).
+* **Iterated Reproduction Analysis:** `JSD_Analysis4IT.m`
+Evaluates convergence using **Jensen-Shannon divergence (JSD)**.
+* **Categorical Analysis:** `FindPeaksAnalysis_and_plot.m`
+Identifies peaks in rhythmic ratios and performs bootstrapping for 95% confidence intervals. Identifies categories in a 2D density plot.
+![exemple fig](FigGitHub.png)
 
 ## 💻 Installation & Requirements
-- **Software:** MATLAB (Recommended version R2021a or later). For the analysis in the article, MATLAB R2025b was used.
+- **Software:** MATLAB (Recommended version R2021a or later, `boxchart` and `exportgraphics` require R2020a or newer). For the analysis in the article, MATLAB R2025b was used.
+- Statistics and Machine Learning Toolbox (`fitlm`, `ksdensity`, `datasample`) and Signal Processing Toolbox (`findpeaks`).
+- Third-party toolboxes, bundled with their own licenses: [boundedline](https://github.com/kakearney/boundedline-pkg) (K. Kearney) and [CircStat](https://github.com/circstat/circstat-matlab) (P. Berens).
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/YourUsername/Macaque-Rhythmic-Priors.git](https://github.com/YourUsername/Macaque-Rhythmic-Priors.git)
-2. Get the dataset from:
-   Data_AllGrps.mat
+1. Download and unzip the repository from Zenodo (https://doi.org/10.5281/zenodo.24958814)
+2. Set the paths.
+3. Choose the subject at the top of the script where indicated (`mky = 'MM'`, `'MD'` or `'Human'`; or `sbj = 1/2/3` in the iterated-task scripts).
+4. Run the script section by section (`%%` cells) or as a whole.
 
 ## 📝 Citation
 If you use the dataset or the code, please cite the original article:
