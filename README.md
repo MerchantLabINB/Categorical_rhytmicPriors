@@ -3,7 +3,8 @@
 This repository contains the MATLAB code and data analysis pipeline for the study:  
 **"Categorical rhythmic priors in macaques"** (Castillo-Almazán et al., 2025).
 
-The codebase supports the investigation of rhythmic synchronization and categorical internal representations in Rhesus monkeys (*Macaca mulatta*), specifically focusing on their ability to generalize complex rhythms across varied tempi.
+The codebase supports the investigation of rhythmic synchronization and categorical internal representations in Rhesus monkeys (*Macaca mulatta*), specifically focusing on their ability to generalize complex rhythms across varied tempi. All the code and datasets can be found in the next page: **https://doi.org/10.5281/zenodo.24958814**<img width="468" height="21" alt="image" src="https://github.com/user-attachments/assets/b7542fa4-8313-41b4-9c78-3cc3fe2a6afb" />
+
 
 ## 📋 Table of Contents
 - [Project Overview](#project-overview)
